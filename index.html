@@ -1,142 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ele. Info Finder</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Orbitron', sans-serif;
-      background-color: #0d0d1a;
-      color: #00fff0;
-      text-align: center;
-      padding: 50px;
-    }
-
-    h1 {
-      font-size: 48px;
-      text-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0, 0 0 30px #00fff0;
-    }
-
-    input {
-      width: 300px;
-      padding: 12px;
-      font-size: 16px;
-      border-radius: 6px;
-      border: 1px solid #00fff0;
-      background-color: #0d0d1a;
-      color: #00fff0;
-      font-family: 'Orbitron', sans-serif;
-      text-shadow: 0 0 5px #00fff0;
-      box-shadow: 0 0 10px #00fff0 inset;
-      transition: 0.3s;
-    }
-    input:focus {
-      outline: none;
-      box-shadow: 0 0 20px #00fff0, 0 0 30px #00fff0 inset;
-    }
-
-    button {
-      padding: 12px 20px;
-      font-size: 16px;
-      margin-left: 10px;
-      border-radius: 6px;
-      border: 1px solid #00fff0;
-      background-color: #0d0d1a;
-      color: #00fff0;
-      cursor: pointer;
-      font-family: 'Orbitron', sans-serif;
-      text-shadow: 0 0 5px #00fff0;
-      transition: 0.3s;
-      box-shadow: 0 0 10px #00fff0;
-    }
-    button:hover {
-      background-color: #00fff0;
-      color: #0d0d1a;
-      box-shadow: 0 0 20px #00fff0, 0 0 40px #00fff0;
-    }
-
-    #results {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .card {
-      background-color: #11112b;
-      padding: 20px;
-      border-radius: 15px;
-      max-width: 800px;
-      width: 100%;
-      text-align: left;
-      box-shadow: 0 0 15px #00fff0, 0 0 25px #00fff0 inset;
-      transition: 0.3s;
-      position: relative;
-    }
-
-    .best {
-      border: 2px solid #00fff0;
-      background-color: #111133;
-      box-shadow: 0 0 25px #00fff0, 0 0 40px #00fff0 inset;
-    }
-
-    .best-label {
-      position: absolute;
-      top: -20px;
-      left: 20px;
-      font-size: 14px;
-      font-weight: bold;
-      color: #00ffea;
-      text-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0;
-    }
-
-    .card h2, .card h3 {
-      margin-top: 0;
-      color: #00fff0;
-      text-shadow: 0 0 10px #00fff0;
-    }
-
-    .card img {
-      max-width: 100%;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .card p {
-      color: #a0f7f7;
-      line-height: 1.5;
-    }
-
-    .card a, .card .wiki-btn {
-      color: #00ffea;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 10px;
-      display: inline-block;
-      padding: 6px 12px;
-      border: 1px solid #00ffea;
-      border-radius: 6px;
-      transition: 0.3s;
-    }
-
-    .card a:hover, .card .wiki-btn:hover {
-      text-decoration: none;
-      background-color: #00ffea;
-      color: #0d0d1a;
-      box-shadow: 0 0 10px #00fff0;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ele. Info Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: #0d0d1a;
+    color: #00fff0;
+    margin: 0;
+    padding: 50px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 48px;
+    text-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0, 0 0 30px #00fff0;
+    margin-bottom: 30px;
+  }
+  #search-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  input {
+    width: 300px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #00fff0;
+    background-color: #0d0d1a;
+    color: #00fff0;
+    box-shadow: 0 0 10px #00fff0 inset;
+    transition: 0.3s;
+  }
+  input:focus {
+    outline: none;
+    box-shadow: 0 0 20px #00fff0, 0 0 30px #00fff0 inset;
+  }
+  button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #00fff0;
+    background-color: #0d0d1a;
+    color: #00fff0;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #00fff0;
+  }
+  button:hover {
+    background-color: #00fff0;
+    color: #0d0d1a;
+    box-shadow: 0 0 20px #00fff0, 0 0 40px #00fff0;
+  }
+  #results {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+  }
+  .card {
+    background-color: #11112b;
+    border-radius: 15px;
+    max-width: 800px;
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    box-shadow: 0 0 15px #00fff0, 0 0 25px #00fff0 inset;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #00fff0, 0 0 40px #00fff0 inset;
+  }
+  .best {
+    border: 2px solid #00fff0;
+    background-color: #111133;
+  }
+  .best-label {
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #00ffea;
+    text-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0;
+  }
+  .card h2 {
+    margin-top: 0;
+    color: #00fff0;
+    text-shadow: 0 0 10px #00fff0;
+  }
+  .card img {
+    max-width: 150px;
+    float: right;
+    margin-left: 15px;
+    border-radius: 10px;
+  }
+  .card p {
+    color: #a0f7f7;
+    line-height: 1.5;
+  }
+  .read-more {
+    display: none;
+    margin-top: 10px;
+  }
+  .show-more {
+    color: #00ffea;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 10px;
+  }
+  .wiki-btn {
+    color: #00ffea;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #00ffea;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 10px;
+    transition: 0.3s;
+  }
+  .wiki-btn:hover {
+    background-color: #00ffea;
+    color: #0d0d1a;
+    box-shadow: 0 0 10px #00fff0;
+  }
+  .clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+</style>
 </head>
 <body>
-
-<h1>ele. Info Finder</h1>
-<input type="text" id="query" placeholder="Type something...">
-<button onclick="search()">Search</button>
-
+<h1>ele. Info Finder </h1>
+<div id="search-container">
+  <input type="text" id="query" placeholder="Type something...">
+  <button onclick="search()">Search</button>
+</div>
 <div id="results"></div>
 
 <script>
@@ -150,45 +161,50 @@ input.addEventListener('input', () => {
 
 async function search() {
   const query = input.value.trim();
-  if (!query) {
-    document.getElementById('results').innerHTML = '';
-    return;
-  }
+  if (!query) return;
 
   const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&origin=*`;
   const response = await fetch(searchUrl);
   const data = await response.json();
-
   const resultsDiv = document.getElementById('results');
   resultsDiv.innerHTML = '';
 
-  if (data.query.search.length === 0) {
+  if (!data.query.search.length) {
     resultsDiv.innerHTML = '<p>No results found.</p>';
     return;
   }
 
-  const best = data.query.search[0];
-  const pageUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(best.title)}&prop=extracts|pageimages&exintro&explaintext&format=json&pithumbsize=500&origin=*`;
-  const pageResponse = await fetch(pageUrl);
-  const pageData = await pageResponse.json();
+  // Show top 4 results (first is best)
+  for (let i = 0; i < Math.min(4, data.query.search.length); i++) {
+    const item = data.query.search[i];
+    const pageUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(item.title)}&prop=extracts|pageimages&exintro&explaintext&format=json&pithumbsize=500&origin=*`;
+    const pageResponse = await fetch(pageUrl);
+    const pageData = await pageResponse.json();
+    const page = Object.values(pageData.query.pages)[0];
+    const wikiText = page.extract || 'No content available.';
+    const wikiImg = page.thumbnail ? page.thumbnail.source : '';
 
-  const page = Object.values(pageData.query.pages)[0];
-  const wikiText = page.extract || 'No content available.';
-  const wikiImg = page.thumbnail ? page.thumbnail.source : '';
+    const card = document.createElement('div');
+    card.className = 'card' + (i === 0 ? ' best' : '');
+    if (i === 0) card.innerHTML += '<div class="best-label">Best Result</div>';
 
-  const bestCard = document.createElement('div');
-  bestCard.className = 'card best';
-  bestCard.innerHTML = `
-    <div class="best-label">Best Result</div>
-    <h2>${best.title}</h2>
-    ${wikiImg ? `<img src="${wikiImg}" alt="${best.title}">` : ''}
-    <p>${wikiText}</p>
-    <a class="wiki-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(best.title)}" target="_blank">Go to Wikipedia Page</a>
-  `;
+    card.innerHTML += `
+      <h2>${item.title}</h2>
+      ${wikiImg ? `<img src="${wikiImg}" alt="${item.title}">` : ''}
+      <p>${wikiText.length > 250 ? wikiText.slice(0,250) + '...' : wikiText}</p>
+      ${wikiText.length > 250 ? `<span class="show-more" onclick="toggleReadMore(this)">Read More</span>
+      <div class="read-more"><p>${wikiText}</p></div>` : ''}
+      <a class="wiki-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(item.title)}" target="_blank">Go to Wikipedia Page</a>
+      <div class="clearfix"></div>
+    `;
+    resultsDiv.appendChild(card);
+  }
+}
 
-  resultsDiv.appendChild(bestCard);
+function toggleReadMore(el) {
+  const readMore = el.nextElementSibling;
+  readMore.style.display = readMore.style.display === 'block' ? 'none' : 'block';
 }
 </script>
-
 </body>
 </html>
